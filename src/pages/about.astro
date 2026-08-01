@@ -9,61 +9,64 @@ import { site } from '@/config/site';
     <div class="mt-8 grid gap-8 sm:grid-cols-[1fr_200px]">
       <div class="prose prose-lg text-[var(--color-text)]">
         <p>
-          Xin chào, mình là <strong>{site.title}</strong>.
+          Chào bạn, mình là <strong>Hoàng</strong> – một Data Scientist đang sống tại TP. HCM.
         </p>
+        <!-- <p>
+          Sau một thập kỷ gắn liền với ghế văn phòng và những dòng code, mình quyết định xách giày ra sân học chơi bóng rổ từ con số không. Mình quen dùng dữ liệu để giải quyết mọi vấn đề trong công việc, và hiện tại, "bài toán" thú vị nhất mình đang học cách tối ưu chính là sức khỏe và giới hạn của cơ thể bản thân.
+        </p> -->
         <p>
-          Mình viết blog này để tổng hợp những gì mình học và trải nghiệm trong quá trình tập luyện,
-          theo dõi vận động viên và tìm hiểu khoa học thể thao.
-        </p>
-        <p>
-          Mình tin rằng dữ liệu chỉ hữu ích khi có lý giải đằng sau chúng và áp dụng phù hợp.
-          Blog này là nơi kết nối dữ liệu, nghiên cứu, và thực tế để đưa ra quyết định tốt hơn mỗi ngày.
+          Blog này là cuốn nhật ký kết nối hai thế giới: <strong>Khoa học Dữ liệu</strong> và <strong>Thể thao</strong>. Đây không phải là một giáo trình tập bóng rổ hay y khoa chuyên sâu, đây đơn giản là nơi mình chia sẻ quá trình số hóa việc tập luyện, học cách lắng nghe cơ thể và rèn luyện một cách thông minh hơn mỗi ngày.
         </p>
       </div>
       <div>
         <img
-          src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80"
+          src="../../assets/avatar.png"
           alt="Hoang Tran"
-          width={400}
-          height={400}
+          width={600}
+          height={600}
           class="rounded-md border border-[var(--color-border)] object-cover"
         />
       </div>
     </div>
 
-    <div class="mt-12 grid gap-6 sm:grid-cols-3">
+    <!-- <div class="mt-12 grid gap-6 sm:grid-cols-3">
       <div class="rounded-md border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-5">
         <div class="mb-2 text-[var(--color-accent)]">
           <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m5 5 2.8 2.8"/><path d="m19 5-2.8 2.8"/><circle cx="12" cy="13" r="7"/></svg>
         </div>
         <h3 class="font-semibold text-[var(--color-text)]">Tập trung</h3>
-        <p class="mt-1 text-sm text-[var(--color-text-muted)]">Bóng rổ, tập luyện sức mạnh, phục hồi, dữ liệu và tâm lý thể thao.</p>
+        <p class="mt-1 text-sm text-[var(--color-text-muted)]">Bóng rổ, quản lý khối lượng tập luyện (load management) và phục hồi.</p>
       </div>
       <div class="rounded-md border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-5">
         <div class="mb-2 text-[var(--color-accent)]">
           <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
         </div>
         <h3 class="font-semibold text-[var(--color-text)]">Cách tiếp cận</h3>
-        <p class="mt-1 text-sm text-[var(--color-text-muted)]">Dựa trên bằng chứng, dữ liệu cá nhân và sự thực nghiệm.</p>
+        <p class="mt-1 text-sm text-[var(--color-text-muted)]">Mang tư duy phân tích, logic và dữ liệu vào việc lắng nghe cơ thể.</p>
       </div>
       <div class="rounded-md border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-5">
         <div class="mb-2 text-[var(--color-accent)]">
           <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         </div>
         <h3 class="font-semibold text-[var(--color-text)]">Mục tiêu</h3>
-        <p class="mt-1 text-sm text-[var(--color-text-muted)]">Trở thành phiên bản tốt hơn mỗi ngày và giúp người khác làm điều tương tự.</p>
+        <p class="mt-1 text-sm text-[var(--color-text-muted)]">Tối ưu sức khỏe, rèn luyện thông minh và bền bỉ hơn mỗi ngày.</p>
       </div>
-    </div>
+    </div> -->
 
     <div class="mt-12">
-      <h2 class="text-xl font-semibold text-[var(--color-text)]">Kết nối</h2>
+      <!-- <h2 class="text-xl font-semibold text-[var(--color-text)]">Kết nối</h2> -->
       <p class="mt-2 text-[var(--color-text-muted)]">
-        Mình luôn cởi mở với những cuộc trò chuyện ý nghĩa.
+        Bạn có thể kết nối với mình thông qua email hoặc qua zalo:
       </p>
       <div class="mt-4 flex gap-4">
-        <a href={site.social.github} class="text-sm font-medium text-[var(--color-accent)] hover:underline">GitHub</a>
-        <a href={site.social.linkedin} class="text-sm font-medium text-[var(--color-accent)] hover:underline">LinkedIn</a>
+        <!-- <a href={site.social.github} class="text-sm font-medium text-[var(--color-accent)] hover:underline">GitHub</a> -->
+        <!-- <a href={site.social.linkedin} class="text-sm font-medium text-[var(--color-accent)] hover:underline">LinkedIn</a> -->
         <a href={`mailto:${site.author.email}`} class="text-sm font-medium text-[var(--color-accent)] hover:underline">Email</a>
+        {site.author.phone && (
+          <a href={`https://zalo.me/${site.author.phone.replace(/\s+/g, '')}`} class="text-sm font-medium text-[var(--color-accent)] hover:underline">
+            Zalo
+          </a>
+        )}
       </div>
     </div>
   </div>

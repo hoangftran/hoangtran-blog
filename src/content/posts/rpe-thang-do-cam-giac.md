@@ -3,7 +3,7 @@ title: "RPE: Thang đo cảm giác gắng sức và cách sử dụng"
 description: "Cách dùng RPE để điều chỉnh cường độ tập, kiểm soát mệt mỏi và đánh giá tiến độ."
 date: 2024-05-15
 tags: ["Monitoring", "Tập luyện", "Sức mạnh"]
-draft: false
+draft: true
 comments: true
 cover: "https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?auto=format&fit=crop&w=1200&q=80"
 ---

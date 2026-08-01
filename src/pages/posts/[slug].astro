@@ -6,7 +6,9 @@ import { getPostSlug } from '@/lib/utils';
 
 export async function getStaticPaths() {
   const allPosts = (await getCollection('posts')) as unknown as Post[];
-  return allPosts.map((post) => ({
+  const posts = import.meta.env.DEV ? allPosts : allPosts.filter((post) => !post.data.draft);
+
+  return posts.map((post) => ({
     params: { slug: getPostSlug(post) },
     props: { post },
   }));
