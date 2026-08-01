@@ -76,7 +76,7 @@ Bạn cần cấu hình `repo`, `repoId`, `categoryId` trong `src/config/site.ts
 1. Repository phải public và đã có ít nhất một commit.
 2. Bật **Settings → Features → Discussions** cho repository.
 3. Cài GitHub App [giscus](https://github.com/apps/giscus) cho repository.
-4. Mở [giscus.app](https://giscus.app/), chọn `hoangftran/hoangtran-blog` và category `Comments`.
+4. Mở [giscus.app](https://giscus.app/), chọn `hoangftran/hoangtran-blog` và category `General`.
 5. Copy `repoId` và `categoryId` được tạo vào `src/config/site.ts`.
 
 Khi hai ID này còn rỗng, component sẽ không render script Giscus để tránh hiển thị lỗi cài đặt trên trang.
