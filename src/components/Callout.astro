@@ -1,0 +1,44 @@
+---
+interface Props {
+  type?: 'note' | 'tip' | 'warning' | 'important';
+  title?: string;
+}
+
+const { type = 'note', title } = Astro.props;
+
+const styles = {
+  note: {
+    border: 'border-l-[var(--color-accent)]',
+    bg: 'bg-[var(--color-bg-subtle)]',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>',
+  },
+  tip: {
+    border: 'border-l-emerald-500',
+    bg: 'bg-emerald-500/5',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"/><path d="M9 21h6"/></svg>',
+  },
+  warning: {
+    border: 'border-l-amber-500',
+    bg: 'bg-amber-500/5',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
+  },
+  important: {
+    border: 'border-l-rose-500',
+    bg: 'bg-rose-500/5',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 8 7.53-4.76a1 1 0 0 1 1.47.9v8.72a2 2 0 0 1-1 1.73l-7.1 4.1a2 2 0 0 1-2 0l-7.1-4.1a2 2 0 0 1-1-1.73V4.14a1 1 0 0 1 1.47-.9L12 8Z"/><path d="M12 22V12"/><path d="m12 12 7.53-4.76"/><path d="m12 12-7.53-4.76"/></svg>',
+  },
+};
+
+const style = styles[type];
+const defaultTitle = type === 'note' ? 'Ghi chú' : type === 'tip' ? 'Mẹo' : type === 'warning' ? 'Lưu ý' : 'Quan trọng';
+---
+
+<aside class={`my-6 rounded-r-md border-l-4 ${style.border} ${style.bg} p-4`}>
+  <div class="mb-2 flex items-center gap-2 text-sm font-semibold text-[var(--color-text)]">
+    <span class="text-[var(--color-accent)]" set:html={style.icon} />
+    {title || defaultTitle}
+  </div>
+  <div class="text-[var(--color-text)] leading-relaxed">
+    <slot />
+  </div>
+</aside>

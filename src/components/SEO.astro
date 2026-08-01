@@ -1,0 +1,57 @@
+---
+import { site } from '@/config/site';
+import type { Post } from '@/content.config';
+
+interface Props {
+  title: string;
+  description: string;
+  date?: Date;
+  updated?: Date;
+  slug?: string;
+  cover?: string;
+  type?: 'website' | 'article';
+}
+
+const { title, description, date, updated, slug, cover, type = 'website' } = Astro.props;
+
+const canonical = slug ? `${site.domain}/${slug}/` : `${site.domain}${Astro.url.pathname}`;
+const imageUrl = cover ? new URL(cover, site.domain).href : undefined;
+const pageTitle = title === site.title ? title : `${title} — ${site.title}`;
+
+const ldArticle = type === 'article' && date && {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: date.toISOString(),
+  dateModified: updated ? updated.toISOString() : date.toISOString(),
+  author: {
+    '@type': 'Person',
+    name: site.author.name,
+  },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonical,
+  },
+  ...(imageUrl && { image: imageUrl }),
+};
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canonical} />
+{imageUrl && <meta property="og:image" content={imageUrl} />}
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+{imageUrl && <meta name="twitter:image" content={imageUrl} />}
+
+{ldArticle && <script type="application/ld+json" set:html={JSON.stringify(ldArticle)} />}

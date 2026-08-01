@@ -1,0 +1,59 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+const filtered = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+
+{filtered.length > 0 && (
+  <nav class="border-b border-[var(--color-border)] pb-8">
+    <h3 class="mb-4 text-base font-semibold tracking-tight text-[var(--color-text)]">Mục lục</h3>
+    <ul class="space-y-2.5 text-sm">
+      {filtered.map((h) => (
+        <li class={h.depth === 3 ? 'ml-4' : ''}>
+          <a
+            href={`#${h.slug}`}
+            class="toc-link block leading-snug text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-accent)]"
+          >
+            {h.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<script is:inline>
+  (function () {
+    document.addEventListener('DOMContentLoaded', () => {
+      const links = document.querySelectorAll('.toc-link');
+      if (!links.length) return;
+      const headings = Array.from(links)
+        .map((link) => document.getElementById(link.getAttribute('href')?.slice(1) || ''))
+        .filter(Boolean);
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              links.forEach((l) => l.classList.remove('active'));
+              const active = Array.from(links).find((l) => l.getAttribute('href') === `#${entry.target.id}`);
+              if (active) active.classList.add('active');
+            }
+          });
+        },
+        { rootMargin: '-80px 0px -60% 0px', threshold: 0 }
+      );
+
+      headings.forEach((h) => observer.observe(h));
+    });
+  })();
+</script>

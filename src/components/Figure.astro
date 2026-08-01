@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata | string;
+  alt: string;
+  caption?: string;
+  source?: string;
+  width?: number;
+  height?: number;
+}
+
+const { src, alt, caption, source, width = 1200, height = 675 } = Astro.props;
+const isRemote = typeof src === 'string';
+---
+
+<figure class="my-8">
+  {isRemote ? (
+    <img
+      src={src as string}
+      alt={alt}
+      width={width}
+      height={height}
+      loading="lazy"
+      decoding="async"
+      class="w-full rounded-md border border-[var(--color-border)]"
+    />
+  ) : (
+    <Image
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      class="w-full rounded-md border border-[var(--color-border)]"
+    />
+  )}
+  {(caption || source) && (
+    <figcaption class="mt-2 text-sm text-[var(--color-text-muted)]">
+      {caption && <span>{caption}</span>}
+      {source && (
+        <span class="ml-1 text-xs opacity-80">— {source}</span>
+      )}
+    </figcaption>
+  )}
+</figure>

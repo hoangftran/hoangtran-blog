@@ -1,0 +1,109 @@
+---
+---
+
+<div id="search" class="relative">
+  <div id="search-trigger" class="cursor-pointer">
+    <slot />
+  </div>
+  <dialog
+    id="search-dialog"
+    class="fixed inset-0 z-50 m-0 h-screen w-screen bg-black/40 p-4 backdrop:bg-black/40 open:flex open:items-start open:justify-center"
+  >
+    <div class="mt-[10vh] w-full max-w-2xl overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] shadow-lg">
+      <div class="border-b border-[var(--color-border)] p-3">
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Tìm kiếm bài viết..."
+          class="w-full bg-transparent px-2 py-2 text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:outline-none"
+          autocomplete="off"
+        />
+      </div>
+      <div id="search-results" class="max-h-[60vh] overflow-y-auto p-2"></div>
+      <div class="border-t border-[var(--color-border)] px-4 py-2 text-xs text-[var(--color-text-muted)]">
+        Nhấn ESC để đóng
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script is:inline>
+  (function () {
+    let pagefind;
+
+    async function initPagefind() {
+      if (!pagefind) {
+        pagefind = await import('/pagefind/pagefind.js');
+      }
+      return pagefind;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const trigger = document.getElementById('search-trigger');
+      const dialog = document.getElementById('search-dialog');
+      const input = document.getElementById('search-input');
+      const results = document.getElementById('search-results');
+
+      if (!trigger || !dialog || !input || !results) return;
+
+      function open() {
+        dialog.showModal();
+        setTimeout(() => input.focus(), 50);
+        initPagefind();
+      }
+
+      function close() {
+        dialog.close();
+      }
+
+      trigger.addEventListener('click', open);
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) close();
+      });
+      dialog.addEventListener('close', () => {
+        input.value = '';
+        results.innerHTML = '';
+      });
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+          e.preventDefault();
+          open();
+        }
+      });
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') close();
+      });
+
+      let debounce;
+      input.addEventListener('input', (e) => {
+        clearTimeout(debounce);
+        const query = e.target.value.trim();
+        if (!query) {
+          results.innerHTML = '';
+          return;
+        }
+        debounce = setTimeout(async () => {
+          const pf = await initPagefind();
+          const search = await pf.search(query);
+          const items = await Promise.all(search.results.map((r) => r.data()));
+
+          if (!items.length) {
+            results.innerHTML = '<div class="p-4 text-sm text-[var(--color-text-muted)]">Không tìm thấy kết quả.</div>';
+            return;
+          }
+
+          results.innerHTML = items
+            .map(
+              (item) => `
+                <a href="${item.url}" class="block rounded-md p-3 hover:bg-[var(--color-bg-subtle)]">
+                  <div class="font-medium text-[var(--color-text)]">${item.meta.title || item.title}</div>
+                  <div class="mt-1 text-sm text-[var(--color-text-muted)] line-clamp-2">${item.excerpt}</div>
+                </a>
+              `
+            )
+            .join('');
+        }, 150);
+      });
+    });
+  })();
+</script>

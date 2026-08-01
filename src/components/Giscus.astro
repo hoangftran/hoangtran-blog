@@ -1,0 +1,33 @@
+---
+import { site } from '@/config/site';
+
+interface Props {
+  enabled?: boolean;
+}
+
+const { enabled = true } = Astro.props;
+const giscus = site.giscus;
+const configured = giscus.repoId && giscus.categoryId;
+---
+
+{enabled && configured && (
+  <div class="giscus mt-12 border-t border-[var(--color-border)] pt-10">
+    <script
+      src="https://giscus.app/client.js"
+      data-repo={giscus.repo}
+      data-repo-id={giscus.repoId}
+      data-category={giscus.category}
+      data-category-id={giscus.categoryId}
+      data-mapping={giscus.mapping}
+      data-strict="0"
+      data-reactions-enabled={giscus.reactionsEnabled}
+      data-emit-metadata={giscus.emitMetadata}
+      data-input-position={giscus.inputPosition}
+      data-theme="preferred_color_scheme"
+      data-lang={giscus.lang}
+      data-loading={giscus.loading}
+      crossorigin="anonymous"
+      async
+    />
+  </div>
+)}

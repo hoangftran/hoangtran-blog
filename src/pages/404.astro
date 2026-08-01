@@ -1,0 +1,14 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site } from '@/config/site';
+---
+
+<BaseLayout title="Không tìm thấy" description={`Trang không tìm thấy - ${site.title}`}>
+  <div class="mx-auto max-w-[720px] px-5 py-24 text-center">
+    <h1 class="text-6xl font-bold text-[var(--color-text)]">404</h1>
+    <p class="mt-4 text-lg text-[var(--color-text-muted)]">Trang bạn đang tìm không tồn tại.</p>
+    <a href="/" class="mt-8 inline-block rounded-md bg-[var(--color-accent)] px-5 py-2.5 text-sm font-medium text-white hover:bg-[var(--color-accent-hover)]">
+      Quay về trang chủ
+    </a>
+  </div>
+</BaseLayout>

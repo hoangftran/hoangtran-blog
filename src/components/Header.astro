@@ -1,0 +1,66 @@
+---
+import { site } from '@/config/site';
+import ThemeToggle from './ThemeToggle.astro';
+---
+
+<header class="sticky top-0 z-40 border-b border-[var(--color-border)] bg-[var(--color-bg)]/90 backdrop-blur">
+  <div class="mx-auto flex max-w-[1200px] items-center justify-between px-5 py-4">
+    <a href="/" class="flex items-center gap-2 text-[var(--color-text)] hover:opacity-80 transition-opacity">
+      <span class="flex h-8 w-8 items-center justify-center rounded-md bg-[var(--color-text)]" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="24" height="24" fill="none">
+          <circle cx="16" cy="16" r="11.5" fill="#e9783f" stroke="#f8efe5" stroke-width="1.5" />
+          <path d="M4.8 13.6c4.4 1.7 8.5 2.2 12.3 1.4 3.9-.8 7.1-2.7 9.9-5.7M7.7 24.9c2.4-3.4 3.8-6.7 4.2-10 .4-3.3-.2-6.3-1.8-9.1M20.1 27.1c-1.7-3.3-2.4-6.6-2.1-9.9.3-3.4 1.7-6.6 4.2-9.7" stroke="#2c2c2c" stroke-width="1.4" stroke-linecap="round" />
+        </svg>
+      </span>
+      <div class="hidden sm:block leading-tight">
+        <div class="font-semibold tracking-tight">{site.title}</div>
+        <div class="text-[11px] text-[var(--color-text-muted)]">{site.tagline}</div>
+      </div>
+    </a>
+
+    <nav class="flex items-center gap-6">
+      {site.nav.map((item) => (
+        <a
+          href={item.href}
+          class="hidden text-sm font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)] sm:block"
+        >
+          {item.label}
+        </a>
+      ))}
+      <a
+        href="/search/"
+        class="flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-3 py-1.5 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        Tìm kiếm
+      </a>
+      <ThemeToggle />
+      <button
+        id="menu-toggle"
+        aria-label="Mở menu"
+        class="sm:hidden p-1 text-[var(--color-text)]"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
+    </nav>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-[var(--color-border)] px-5 py-4 sm:hidden">
+    <div class="flex flex-col gap-3">
+      {site.nav.map((item) => (
+        <a href={item.href} class="text-sm font-medium text-[var(--color-text)]">{item.label}</a>
+      ))}
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  if (toggle && menu) {
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+      toggle.setAttribute('aria-expanded', String(!menu.classList.contains('hidden')));
+    });
+  }
+</script>

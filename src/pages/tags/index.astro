@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site } from '@/config/site';
+import { getCollection } from 'astro:content';
+import type { Post } from '@/content.config';
+
+const allPosts = (await getCollection('posts')) as unknown as Post[];
+const posts = allPosts.filter((p) => !p.data.draft);
+
+const tagsMap = new Map<string, number>();
+posts.forEach((p) => {
+  p.data.tags.forEach((tag) => {
+    tagsMap.set(tag, (tagsMap.get(tag) || 0) + 1);
+  });
+});
+
+const tags = Array.from(tagsMap.entries()).sort((a, b) => b[1] - a[1]);
+---
+
+<BaseLayout title="Chủ đề" description={`Danh sách chủ đề tại ${site.title}.`}>
+  <div data-pagefind-ignore class="mx-auto max-w-[720px] px-5 py-12">
+    <h1 class="text-3xl font-bold tracking-tight text-[var(--color-text)] sm:text-4xl">Chủ đề</h1>
+    <div class="mt-8 flex flex-wrap gap-3">
+      {tags.map(([tag, count]) => (
+        <a
+          href={`/tags/${tag.toLowerCase()}/`}
+          class="rounded-full border border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-5 py-2 text-[var(--color-text)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+        >
+          {tag} <span class="ml-1 text-[var(--color-text-muted)]">{count}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

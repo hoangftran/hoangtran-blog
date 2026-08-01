@@ -1,0 +1,35 @@
+---
+import SEO from '@/components/SEO.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import '@/styles/global.css';
+import { site } from '@/config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  type?: 'website' | 'article';
+  date?: Date;
+  updated?: Date;
+  slug?: string;
+  cover?: string;
+}
+
+const { title, description, type = 'website', date, updated, slug, cover } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang} data-theme="light">
+  <head>
+    <SEO title={title} description={description} type={type} date={date} updated={updated} slug={slug} cover={cover} />
+    <link rel="alternate" type="application/rss+xml" title={site.title} href={`${site.domain}/rss.xml`} />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <Header data-pagefind-ignore />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer data-pagefind-ignore />
+  </body>
+</html>

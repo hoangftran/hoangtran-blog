@@ -1,0 +1,78 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site } from '@/config/site';
+---
+
+<BaseLayout title="Tìm kiếm" description={`Tìm kiếm bài viết tại ${site.title}.`}>
+  <div data-pagefind-ignore class="mx-auto max-w-[720px] px-5 py-12">
+    <h1 class="text-3xl font-bold tracking-tight text-[var(--color-text)] sm:text-4xl">Tìm kiếm</h1>
+    <div class="mt-6">
+      <div
+        id="search-box"
+        class="flex cursor-text items-center gap-3 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-4 py-3"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Nhập từ khóa..."
+          class="w-full bg-transparent text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:outline-none"
+          autocomplete="off"
+        />
+      </div>
+      <div id="search-results" class="mt-6 space-y-4"></div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    let pagefind;
+    async function init() {
+      if (!pagefind) pagefind = await import('/pagefind/pagefind.js');
+      return pagefind;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const input = document.getElementById('search-input');
+      const results = document.getElementById('search-results');
+      const box = document.getElementById('search-box');
+      if (!input || !results || !box) return;
+
+      box.addEventListener('click', () => input.focus());
+
+      let debounce;
+      input.addEventListener('input', (e) => {
+        clearTimeout(debounce);
+        const query = e.target.value.trim();
+        if (!query) {
+          results.innerHTML = '';
+          return;
+        }
+        debounce = setTimeout(async () => {
+          const pf = await init();
+          const search = await pf.search(query);
+          const items = await Promise.all(search.results.map((r) => r.data()));
+
+          if (!items.length) {
+            results.innerHTML = '<p class="text-[var(--color-text-muted)]">Không tìm thấy kết quả.</p>';
+            return;
+          }
+
+          results.innerHTML = items
+            .map(
+              (item) => `
+                <article class="rounded-md border border-[var(--color-border)] p-4 hover:bg-[var(--color-bg-subtle)]">
+                  <a href="${item.url}" class="block">
+                    <h2 class="text-lg font-semibold text-[var(--color-text)]">${item.meta.title || item.title}</h2>
+                    <p class="mt-1 text-sm text-[var(--color-text-muted)] line-clamp-2">${item.excerpt}</p>
+                  </a>
+                </article>
+              `
+            )
+            .join('');
+        }, 150);
+      });
+    });
+  })();
+</script>

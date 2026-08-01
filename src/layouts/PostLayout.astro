@@ -1,0 +1,88 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import TOC from '@/components/TOC.astro';
+import RelatedPosts from '@/components/RelatedPosts.astro';
+import Giscus from '@/components/Giscus.astro';
+import type { Post } from '@/content.config';
+import { getPostSlug } from '@/lib/utils';
+
+interface Props {
+  post: Post;
+  posts: Post[];
+  headings: { depth: number; slug: string; text: string }[];
+}
+
+const { post, posts, headings } = Astro.props;
+const data = post.data;
+const commentsEnabled = !data.draft && data.comments;
+
+function readingTime(text: string): string {
+  const words = text.trim().split(/\s+/).length;
+  const minutes = Math.ceil(words / 220);
+  return `${minutes} phút đọc`;
+}
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  type="article"
+  date={data.date}
+  updated={data.updated}
+  slug={`posts/${getPostSlug(post)}`}
+  cover={data.cover}
+>
+  <article class="mx-auto max-w-[1200px] px-5 py-10 lg:py-14">
+    <div class="grid gap-12 lg:grid-cols-[1fr_280px] lg:gap-16">
+      <div class="max-w-[720px]">
+        <header>
+          <div class="mb-4 flex flex-wrap items-center gap-2 text-sm text-[var(--color-accent)]">
+            {data.tags.map((tag) => (
+              <a href={`/tags/${tag.toLowerCase()}/`} class="font-semibold uppercase tracking-wider hover:underline">{tag}</a>
+            ))}
+          </div>
+          <h1 class="text-3xl font-bold leading-[1.15] tracking-tight text-[var(--color-text)] sm:text-4xl lg:text-[2.75rem]">
+            {data.title}
+          </h1>
+          <p class="mt-5 text-lg leading-relaxed text-[var(--color-text-muted)] lg:text-xl">
+            {data.description}
+          </p>
+          <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[var(--color-text-muted)]">
+            <span class="font-medium text-[var(--color-text)]">Hoang Tran</span>
+            <span class="text-[var(--color-border)]">·</span>
+            <span>{data.date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+            {data.updated && (
+              <span class="text-[var(--color-text-muted)]">· Cập nhật {data.updated.toLocaleDateString('vi-VN')}</span>
+            )}
+            <span class="text-[var(--color-border)]">·</span>
+            <span>{readingTime(post.body || '')}</span>
+          </div>
+          {data.cover && (
+            <img
+              src={data.cover}
+              alt={data.title}
+              width={1200}
+              height={675}
+              class="mt-10 w-full rounded-lg border border-[var(--color-border)]"
+            />
+          )}
+        </header>
+
+        <div data-pagefind-body class="prose prose-lg mt-12 text-[var(--color-text)] lg:mt-14">
+          <slot />
+        </div>
+
+        <div class="mt-16">
+          <Giscus enabled={commentsEnabled} />
+        </div>
+      </div>
+
+      <aside class="hidden lg:block">
+        <div class="sticky top-28 space-y-10">
+          <TOC headings={headings} />
+          <RelatedPosts current={post} posts={posts} />
+        </div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
