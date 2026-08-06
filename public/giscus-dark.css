@@ -1,0 +1,76 @@
+@import url('https://cdn.jsdelivr.net/gh/hoangftran/hoangtran-blog@5528dc1/public/giscus.css');
+
+:root {
+  --color-canvas-default: #1a1c1a;
+  --color-canvas-subtle: #222422;
+  --color-border-default: #353834;
+  --color-border-muted: #2b2e2b;
+  --color-neutral-muted: rgb(163 162 157 / 18%);
+  --color-fg-default: #e8e6e3;
+  --color-fg-muted: #a3a29d;
+  --color-accent-fg: #d47a64;
+  --color-accent-emphasis: #d47a64;
+  --color-btn-text: #e8e6e3;
+  --color-btn-bg: #1a1c1a;
+  --color-btn-border: #353834;
+  --color-btn-hover-bg: #222422;
+  --color-btn-hover-border: #4a4e49;
+  --color-btn-primary-text: #fff;
+  --color-btn-primary-bg: #d47a64;
+  --color-btn-primary-hover-bg: #e08f7a;
+  --color-social-reaction-bg-hover: #222422;
+  --color-social-reaction-bg-active: #222422;
+  --color-social-reaction-border-active: #d47a64;
+  --color-attention-fg: #d47a64;
+  --color-attention-muted: rgb(212 122 100 / 18%);
+}
+
+body,
+.gsc-main,
+.gsc-comments {
+  color: var(--color-fg-default) !important;
+}
+
+.gsc-comment-box-textarea {
+  background: var(--color-canvas-default) !important;
+  color: var(--color-fg-default) !important;
+}
+
+.gsc-comment-box-tabs button,
+.gsc-comment-box-tabs button.border-transparent,
+.gsc-comment-box-bottom a,
+.gsc-comment-box-bottom a:visited {
+  color: var(--color-fg-muted) !important;
+}
+
+.gsc-comment-box-tabs button:not(.border-transparent),
+.gsc-comments-count,
+.gsc-reactions-count,
+.gsc-header-title,
+.gsc-comment-box-bottom a:hover {
+  color: var(--color-fg-default) !important;
+}
+
+.gsc-comment-box-textarea::placeholder {
+  color: var(--color-fg-muted) !important;
+}
+
+.gsc-comment-box,
+.gsc-comment,
+.gsc-comment-box-tabs,
+.gsc-comment-box-textarea {
+  border-color: var(--color-border-default) !important;
+}
+
+.gsc-social-reaction-summary-item,
+.gsc-direct-reaction-button {
+  background: var(--color-canvas-default) !important;
+  color: var(--color-fg-default) !important;
+  border-color: var(--color-border-default) !important;
+}
+
+.gsc-comment-box-buttons .btn-primary,
+.gsc-comment-box-buttons button[type='submit'] {
+  background: var(--color-accent-emphasis) !important;
+  color: #fff !important;
+}
