@@ -416,6 +416,18 @@ body {
   white-space: nowrap;
 }
 
+.gsc-reactions-count,
+.gsc-comments-count {
+  font-size: 1.125rem !important;
+}
+
+.gsc-comment-box-tabs,
+.gsc-comment-box-tabs > div:first-child {
+  border: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
 .gsc-social-reaction-summary,
 .gsc-direct-reaction-buttons {
   display: flex !important;
