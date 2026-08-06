@@ -389,6 +389,19 @@ body {
   outline: none !important;
 }
 
+.gsc-comment-box:focus-within,
+.gsc-comment-box-tabs:focus-within,
+.gsc-comment-box-main:focus-within,
+.gsc-comment-box-write:focus-within,
+.gsc-comment-box-textarea:focus,
+.gsc-comment-box-textarea:focus-visible,
+.gsc-comment-box-textarea-extras:focus,
+.gsc-comment-box-textarea-extras:focus-within {
+  border-color: var(--color-border-default) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
 /* Editorial continuation: the discussion should disappear into the article. */
 .gsc-main,
 .gsc-comments {
