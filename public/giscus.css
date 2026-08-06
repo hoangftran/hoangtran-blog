@@ -428,6 +428,13 @@ body {
   box-shadow: none !important;
 }
 
+form.gsc-comment-box .gsc-comment-box-tabs,
+form.gsc-comment-box .gsc-comment-box-tabs > div:first-child {
+  border: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
 .gsc-social-reaction-summary,
 .gsc-direct-reaction-buttons {
   display: flex !important;
