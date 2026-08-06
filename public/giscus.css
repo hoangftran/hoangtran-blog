@@ -402,6 +402,58 @@ body {
   outline: none !important;
 }
 
+/* Align reactions with the discussion and keep the controls compact. */
+.gsc-reactions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+  margin: 0 0 1.5rem !important;
+  text-align: left !important;
+}
+
+.gsc-reactions-count {
+  margin: 0 !important;
+  white-space: nowrap;
+}
+
+.gsc-social-reaction-summary,
+.gsc-direct-reaction-buttons {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  margin: 0 !important;
+}
+
+.gsc-comment-box-tabs button:not(.border-transparent) {
+  border-bottom-color: var(--color-accent-emphasis) !important;
+}
+
+.gsc-comment-box-textarea {
+  border-color: rgb(44 44 44 / 8%) !important;
+  padding: 0.875rem 1rem !important;
+  resize: vertical !important;
+}
+
+.gsc-comment-box-textarea::-webkit-resizer {
+  display: none !important;
+}
+
+.gsc-comment-box-bottom a,
+.gsc-comment-box-bottom a:visited {
+  color: var(--color-fg-muted) !important;
+  text-decoration: none !important;
+}
+
+.gsc-comment-box-bottom a:hover {
+  color: var(--color-fg-default) !important;
+}
+
+.gsc-comment-box-buttons .btn-primary,
+.gsc-comment-box-buttons button[type='submit'] {
+  border-radius: 0.75rem !important;
+  text-transform: none !important;
+}
+
 /* Editorial continuation: the discussion should disappear into the article. */
 .gsc-main,
 .gsc-comments {
