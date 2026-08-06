@@ -4,6 +4,7 @@ import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import '@/styles/global.css';
 import { site } from '@/config/site';
+import favicon from '../../assets/favicon_final.png';
 
 interface Props {
   title: string;
@@ -22,6 +23,7 @@ const { title, description, type = 'website', date, updated, slug, cover } = Ast
 <html lang={site.lang} data-theme="light">
   <head>
     <SEO title={title} description={description} type={type} date={date} updated={updated} slug={slug} cover={cover} />
+    <link rel="icon" type="image/png" sizes="1024x1024" href={favicon.src} />
     <link rel="alternate" type="application/rss+xml" title={site.title} href={`${site.domain}/rss.xml`} />
     <meta name="generator" content={Astro.generator} />
   </head>

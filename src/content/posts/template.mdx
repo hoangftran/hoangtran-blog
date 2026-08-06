@@ -1,0 +1,33 @@
+---
+title: "template"
+description: "Đây là template"
+date: 2024-04-02
+tags: ["Template"]
+draft: true
+comments: true
+cover: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80"
+slug: "template"
+---
+
+# Nội dung (viết bằng markdown)
+
+import Callout from '@/components/Callout.astro';
+
+<Callout type="tip">
+  Đây là callout
+</Callout>
+
+import References from '@/components/References.astro';
+
+<References
+  items={[
+    {
+      id: '1',
+      text: 'Plews, D. J., et al. (2013). Training adaptation and heart rate variability in elite rowers. <em>International Journal of Sports Physiology and Performance</em>, 8(5), 195–202.'
+    },
+    {
+      id: '2',
+      text: 'Buchheit, M. (2014). Monitoring training status with HR measures: do all roads lead to Rome? <em>Frontiers in Physiology</em>, 5, 73.'
+    }
+  ]}
+/>

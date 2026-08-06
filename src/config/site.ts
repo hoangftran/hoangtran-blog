@@ -1,3 +1,5 @@
+import favicon from '../../assets/favicon_final.png';
+
 export const site = {
   title: 'Hoang Tran',
   tagline: 'Training, Monitoring & Performance Notes',
@@ -12,7 +14,7 @@ export const site = {
     github: 'hoangftran',
     phone: '0915498459',
   },
-  logoUrl: 'https://images.icon-icons.com/2070/PNG/512/basketball_icon_125591.png',
+  logoUrl: favicon.src,
   nav: [
     { label: 'Bài viết', href: '/posts/' },
     { label: 'Chủ đề', href: '/tags/' },
