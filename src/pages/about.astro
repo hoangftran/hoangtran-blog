@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { site } from '@/config/site';
+import avatar from '../../assets/avatar.png';
 ---
 
 <BaseLayout title="Giới thiệu" description={`Giới thiệu về ${site.title} và lý do viết blog.`}>
@@ -20,7 +21,7 @@ import { site } from '@/config/site';
       </div>
       <div>
         <img
-          src="../../assets/avatar.png"
+          src={avatar.src}
           alt="Hoang Tran"
           width={600}
           height={600}
