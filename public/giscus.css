@@ -351,6 +351,44 @@ body {
   }
 }
 
+/* Keep the editor quiet: the textarea is the only visible field boundary. */
+.gsc-comments-count,
+.gsc-comments-count a {
+  text-decoration: none !important;
+}
+
+.gsc-header em {
+  display: none !important;
+}
+
+.gsc-comment-box-tabs {
+  border-bottom: 0 !important;
+}
+
+.gsc-comment-box-tabs > div:first-child {
+  display: flex !important;
+  align-items: center !important;
+  gap: 1.5rem !important;
+  margin: 0 !important;
+}
+
+.gsc-comment-box-tabs button,
+.gsc-comment-box-tabs button.border-transparent {
+  margin: 0 !important;
+}
+
+.gsc-comment-box-md-toolbar,
+.gsc-comment-box-textarea-extras {
+  display: none !important;
+}
+
+.gsc-comment-box-textarea:focus,
+.gsc-comment-box-textarea:focus-visible {
+  border-color: var(--color-border-default) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
 /* Editorial continuation: the discussion should disappear into the article. */
 .gsc-main,
 .gsc-comments {
