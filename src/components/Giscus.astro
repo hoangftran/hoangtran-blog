@@ -8,7 +8,8 @@ interface Props {
 const { enabled = true } = Astro.props;
 const giscus = site.giscus;
 const configured = giscus.repoId && giscus.categoryId;
-const giscusTheme = 'https://cdn.jsdelivr.net/gh/hoangftran/hoangtran-blog@ba42c61/public/giscus.css';
+const giscusLightTheme = 'https://cdn.jsdelivr.net/gh/hoangftran/hoangtran-blog@4986861/public/giscus.css';
+const giscusDarkTheme = 'https://cdn.jsdelivr.net/gh/hoangftran/hoangtran-blog@4986861/public/giscus-dark.css';
 ---
 
 {enabled && configured && (
@@ -24,11 +25,40 @@ const giscusTheme = 'https://cdn.jsdelivr.net/gh/hoangftran/hoangtran-blog@ba42c
       data-reactions-enabled={giscus.reactionsEnabled}
       data-emit-metadata={giscus.emitMetadata}
       data-input-position={giscus.inputPosition}
-      data-theme={giscusTheme}
+      data-theme={giscusLightTheme}
       data-lang={giscus.lang}
       data-loading={giscus.loading}
       crossorigin="anonymous"
       async
     />
   </div>
+)}
+
+{enabled && configured && (
+  <script is:inline define:vars={{ giscusLightTheme, giscusDarkTheme }}>
+    const getGiscusTheme = () =>
+      document.documentElement.getAttribute('data-theme') === 'dark'
+        ? giscusDarkTheme
+        : giscusLightTheme;
+
+    const syncGiscusTheme = () => {
+      const frame = document.querySelector('iframe.giscus-frame');
+      if (!frame) return;
+      frame.contentWindow?.postMessage(
+        { giscus: { setConfig: { theme: getGiscusTheme() } } },
+        'https://giscus.app',
+      );
+    };
+
+    new MutationObserver(syncGiscusTheme).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+    new MutationObserver(syncGiscusTheme).observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
+    document.addEventListener('load', syncGiscusTheme, true);
+    setTimeout(syncGiscusTheme, 1000);
+  </script>
 )}
