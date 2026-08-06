@@ -8,6 +8,7 @@ interface Props {
 const { enabled = true } = Astro.props;
 const giscus = site.giscus;
 const configured = giscus.repoId && giscus.categoryId;
+const giscusTheme = 'https://raw.githubusercontent.com/hoangftran/hoangtran-blog/main/public/giscus.css';
 ---
 
 {enabled && configured && (
@@ -23,7 +24,7 @@ const configured = giscus.repoId && giscus.categoryId;
       data-reactions-enabled={giscus.reactionsEnabled}
       data-emit-metadata={giscus.emitMetadata}
       data-input-position={giscus.inputPosition}
-      data-theme="preferred_color_scheme"
+      data-theme={giscusTheme}
       data-lang={giscus.lang}
       data-loading={giscus.loading}
       crossorigin="anonymous"
