@@ -53,6 +53,27 @@ cover: "/images/cover.jpg"   # tùy chọn
 3. Viết nội dung
 4. `git commit` và `git push`
 
+## Sơ đồ D2 trong bài viết
+
+Trong file `.mdx`, import component và truyền mã D2 trực tiếp:
+
+```mdx
+import D2Diagram from '@/components/D2Diagram.astro';
+
+<D2Diagram code={`monitoring -> decision: informs`} title="Vòng lặp ra quyết định" />
+```
+
+Hoặc import nội dung từ file `.d2` cạnh bài viết bằng `?raw`:
+
+```mdx
+import D2Diagram from '@/components/D2Diagram.astro';
+import diagram from './monitoring-loop.d2?raw';
+
+<D2Diagram src={diagram} />
+```
+
+D2 được biên dịch thành SVG trong lúc build, nên không cần JavaScript chạy ở trình duyệt.
+
 ## Bản nháp
 
 Bài viết có `draft: true` sẽ:
