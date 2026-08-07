@@ -30,7 +30,7 @@ const styles = {
 };
 
 const style = styles[type];
-const defaultTitle = type === 'note' ? 'Ghi chú' : type === 'tip' ? 'Mẹo' : type === 'warning' ? 'Lưu ý' : 'Quan trọng';
+const defaultTitle = type === 'note' ? 'Note' : type === 'tip' ? 'Tip' : type === 'warning' ? 'Warning' : 'Important';
 ---
 
 <aside class={`my-6 rounded-r-md border-l-4 ${style.border} ${style.bg} p-4`}>

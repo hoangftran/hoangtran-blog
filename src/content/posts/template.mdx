@@ -9,15 +9,28 @@ cover: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format
 slug: "template"
 ---
 
+import Callout from '@/components/Callout.astro';
+import References from '@/components/References.astro';
+import D2Diagram from '@/components/D2Diagram.astro';
+
 # Nội dung (viết bằng markdown)
 
-import Callout from '@/components/Callout.astro';
-
-<Callout type="tip">
-  Đây là callout
+{/* type?: 'note' | 'tip' | 'warning' | 'important'; */}
+<Callout type="note">
+  Đây là callout note
 </Callout>
 
-import References from '@/components/References.astro';
+<Callout type="tip">
+  Đây là callout tip
+</Callout>
+
+<Callout type="warning">
+  Đây là callout warning
+</Callout>
+
+<Callout type="important">
+  Đây là callout important
+</Callout>
 
 <References
   items={[
@@ -31,3 +44,7 @@ import References from '@/components/References.astro';
     }
   ]}
 />
+
+<D2Diagram code={
+    `monitoring -> decision: informs`
+} />
