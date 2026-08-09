@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://emrystran.com/sitemap-index.xml
+Sitemap: https://hoangtran.com/sitemap-index.xml

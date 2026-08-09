@@ -3,8 +3,8 @@
 
 **Product:** Hoang Tran — Training, Monitoring & Performance Notes
 **Version:** v1
-**Temporary domain:** `https://emrys-notes.pages.dev`
-**Planned production domain:** `https://emrystran.com`
+**Temporary domain:** `https://hoang-notes.pages.dev`
+**Planned production domain:** `https://hoangtran.com`
 **Editorial language:** Vietnamese
 **Technology Stack:** Astro, Tailwind CSS, GitHub, Cloudflare Pages
 **Content format:** Markdown-first, with optional MDX for reusable components
@@ -584,7 +584,7 @@ These requirements must be satisfied by the code and build output. They can be c
 
 **Redirects**
 
-- Redirect rules for `emrys-notes.pages.dev/* → emrystran.com/*` and `www.emrystran.com/* → emrystran.com/*` exist in the deployment configuration (e.g. Cloudflare Pages redirect rules or `_redirects` file) and preserve path and query string.
+- Redirect rules for `hoang-notes.pages.dev/* → hoangtran.com/*` and `www.hoangtran.com/* → hoangtran.com/*` exist in the deployment configuration (e.g. Cloudflare Pages redirect rules or `_redirects` file) and preserve path and query string.
 
 ### 12.2 Post-deploy QA requirements (human-verified, not agent-scope)
 
@@ -634,7 +634,7 @@ Each published article must have, generated from frontmatter without manual per-
 Before buying the custom domain, the site will use:
 
 ```text
-https://emrys-notes.pages.dev
+https://hoang-notes.pages.dev
 ```
 
 Cloudflare Pages provides a `*.pages.dev` subdomain after deployment.
@@ -644,7 +644,7 @@ Cloudflare Pages provides a `*.pages.dev` subdomain after deployment.
 When available, the site will use:
 
 ```text
-https://emrystran.com
+https://hoangtran.com
 ```
 
 ### Redirect requirements
@@ -652,8 +652,8 @@ https://emrystran.com
 After custom-domain launch:
 
 ```text
-emrys-notes.pages.dev/* → emrystran.com/*
-www.emrystran.com/* → emrystran.com/*
+hoang-notes.pages.dev/* → hoangtran.com/*
+www.hoangtran.com/* → hoangtran.com/*
 ```
 
 Redirects must preserve:
@@ -665,7 +665,7 @@ Redirects must preserve:
 The website must use one canonical production domain only:
 
 ```text
-https://emrystran.com
+https://hoangtran.com
 ```
 
 ***
@@ -756,7 +756,7 @@ The README must explain:
 - How production deployment works
 - How preview deployment works
 - Where to change site title, description, navigation, and social links via `src/config/site.ts`
-- How to change the site URL after buying `emrystran.com`
+- How to change the site URL after buying `hoangtran.com`
 
 ### Publishing guide
 
@@ -871,7 +871,7 @@ An AI coding agent must only mark agent-verifiable criteria as "done." Post-depl
 
 - The build succeeds and outputs a deployable static site from a local `astro build` run.
 - Cloudflare Pages configuration (`wrangler.toml` or dashboard settings, documented in `README.md`) specifies the correct build command and output directory.
-- Redirect rules for domain migration (`pages.dev → emrystran.com`, `www → non-www`) exist in `_redirects` or Cloudflare Pages redirect configuration.
+- Redirect rules for domain migration (`pages.dev → hoangtran.com`, `www → non-www`) exist in `_redirects` or Cloudflare Pages redirect configuration.
 - No hardcoded production domain string exists outside `src/config/site.ts` — verifiable via a codebase search for the domain string.
 
 ### 17.2 Post-deploy QA criteria (human-verified after deployment)

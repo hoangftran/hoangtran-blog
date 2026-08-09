@@ -7,6 +7,7 @@ const posts = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
+    index: z.number().int().nonnegative(),
     updated: z.coerce.date().optional(),
     slug: z.string().optional(),
     tags: z.array(z.string()).default([]),
@@ -27,6 +28,7 @@ export type Post = {
     title: string;
     description: string;
     date: Date;
+    index: number;
     updated?: Date;
     slug?: string;
     tags: string[];

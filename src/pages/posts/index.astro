@@ -18,9 +18,24 @@ const posts = allPosts
       Các ghi chép về tập luyện, theo dõi vận động viên, bóng rổ và ra quyết định dựa trên dữ liệu.
     </p>
 
-    <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-8 flex items-center gap-3">
+      <label for="post-sort" class="text-sm font-medium text-[var(--color-text)]">Sắp xếp</label>
+      <select
+        id="post-sort"
+        class="rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 text-sm text-[var(--color-text)]"
+      >
+        <option value="date">Mới nhất</option>
+        <option value="index">Thứ tự bài viết</option>
+      </select>
+    </div>
+
+    <div id="post-list" class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
       {posts.map((post) => (
-        <article class="group flex flex-col">
+        <article
+          class="group flex flex-col"
+          data-index={post.data.index}
+          data-date={post.data.date.getTime()}
+        >
           <a href={getPostUrl(post)} class="block overflow-hidden rounded-md border border-[var(--color-border)]">
             <img
               src={getPostCover(post)}
@@ -47,3 +62,21 @@ const posts = allPosts
     </div>
   </div>
 </BaseLayout>
+
+<script>
+  const sortSelect = document.querySelector<HTMLSelectElement>('#post-sort');
+  const postList = document.querySelector<HTMLElement>('#post-list');
+
+  sortSelect?.addEventListener('change', () => {
+    if (!postList || !sortSelect) return;
+
+    const posts = [...postList.children];
+    posts.sort((a, b) => {
+      const firstValue = Number(a.getAttribute(`data-${sortSelect.value}`));
+      const secondValue = Number(b.getAttribute(`data-${sortSelect.value}`));
+      return sortSelect.value === 'date' ? secondValue - firstValue : firstValue - secondValue;
+    });
+
+    postList.replaceChildren(...posts);
+  });
+</script>

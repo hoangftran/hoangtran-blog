@@ -5,8 +5,8 @@ export const site = {
   tagline: 'Training, Monitoring & Performance Notes',
   description:
     'Ghi chép về tập luyện, theo dõi vận động viên và ra quyết định dựa trên dữ liệu.',
-  domain: 'https://emrystran.com',
-  tempDomain: 'https://emrys-notes.pages.dev',
+  domain: 'https://hoangtran.com',
+  tempDomain: 'https://hoang-notes.pages.dev',
   lang: 'vi',
   author: {
     name: 'Hoang Tran',
