@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hoangtran.com/sitemap-index.xml
+Sitemap: https://hoangtran-blog.pages.dev/sitemap-index.xml
