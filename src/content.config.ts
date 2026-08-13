@@ -11,6 +11,7 @@ const posts = defineCollection({
     updated: z.coerce.date().optional(),
     slug: z.string().optional(),
     tags: z.array(z.string()).default([]),
+    prerequisites: z.array(z.number().int().nonnegative()).default([]),
     draft: z.boolean().default(false),
     comments: z.boolean().default(true),
     cover: z.string().optional(),
@@ -32,6 +33,7 @@ export type Post = {
     updated?: Date;
     slug?: string;
     tags: string[];
+    prerequisites: number[];
     draft: boolean;
     comments: boolean;
     cover?: string;

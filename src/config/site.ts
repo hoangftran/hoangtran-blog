@@ -1,5 +1,3 @@
-import favicon from '../../assets/favicon_final.png';
-
 export const site = {
   title: 'Hoang Tran',
   tagline: 'Training, Monitoring & Performance Notes',
@@ -14,7 +12,7 @@ export const site = {
     github: 'hoangftran',
     phone: '0915498459',
   },
-  logoUrl: favicon.src,
+  logoUrl: undefined,
   nav: [
     { label: 'Bài viết', href: '/posts/' },
     { label: 'Chủ đề', href: '/tags/' },

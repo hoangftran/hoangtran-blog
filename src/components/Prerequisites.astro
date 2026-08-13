@@ -1,0 +1,33 @@
+---
+import type { Post } from '@/content.config';
+import { getPostUrl } from '@/lib/utils';
+
+interface Props {
+  current: Post;
+  posts: Post[];
+}
+
+const { current, posts } = Astro.props;
+const prerequisiteIndexes = current.data.prerequisites;
+const prerequisites = prerequisiteIndexes
+  .map((index) => posts.find((post) => post.data.index === index && !post.data.draft))
+  .filter((post): post is Post => Boolean(post));
+---
+
+{prerequisites.length > 0 && (
+  <aside class="mt-8 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-4" aria-labelledby="prerequisites-title">
+    <h2 id="prerequisites-title" class="text-sm font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
+      Nên đọc trước
+    </h2>
+    <ul class="mt-3 space-y-2">
+      {prerequisites.map((post) => (
+        <li>
+          <a href={getPostUrl(post)} class="group flex items-baseline gap-2 text-[var(--color-text)] hover:text-[var(--color-accent)]">
+            <span class="font-mono text-xs text-[var(--color-accent)]">#{post.data.index}</span>
+            <span class="font-medium leading-snug group-hover:underline">{post.data.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </aside>
+)}

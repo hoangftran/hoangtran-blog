@@ -2,6 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import TOC from '@/components/TOC.astro';
 import RelatedPosts from '@/components/RelatedPosts.astro';
+import Prerequisites from '@/components/Prerequisites.astro';
 import Giscus from '@/components/Giscus.astro';
 import type { Post } from '@/content.config';
 import { getPostSlug } from '@/lib/utils';
@@ -69,6 +70,7 @@ function readingTime(text: string): string {
               class="mt-10 w-full rounded-lg border border-[var(--color-border)]"
             />
           )}
+          <Prerequisites current={post} posts={posts} />
         </header>
 
         <div data-pagefind-body class="prose prose-lg mt-12 text-[var(--color-text)] lg:mt-14">
